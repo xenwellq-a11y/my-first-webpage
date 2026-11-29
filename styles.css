@@ -1,0 +1,101 @@
+/* Загальні скидання відступів та вибір системного шрифту */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Центрування картки по центру екрана за допомогою Flexbox */
+body {
+  background-color: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Стилізація самісінької картки: біле тло, закруглення, тінь */
+.card {
+  background-color: #ffffff;
+  max-width: 400px;
+  width: 100%;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+/* Стилі аватара та заголовків */
+.avatar {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 24px;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #0066cc;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Стилі для розділів з текстом */
+section {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+h2 {
+  font-size: 16px;
+  color: #555555;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+p {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.5;
+}
+
+/* Стилізація списку навичок у вигляді маленьких блоків (тегів) */
+.skills-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skills-list li {
+  background-color: #eef5ff;
+  color: #0066cc;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+/* Стилі кнопки зв'язку з ефектом наведення (hover) */
+.btn {
+  display: inline-block;
+  width: 100%;
+  padding: 12px 0;
+  background-color: #0066cc;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+  background-color: #004b99;
+}
