@@ -1,4 +1,3 @@
-/* Базове скидання та шрифти */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -12,46 +11,42 @@ body {
   justify-content: center;
   align-items: center;
   padding: 20px;
-  color: #f8fafc;
-  /* Глибокий темний градієнт з плавною анімацією */
-  background: linear-gradient(-45deg, #0f172a, #1e1b4b, #311042, #0f172a);
+  color: #f1f5f9;
+  background: linear-gradient(-45deg, #090d16, #062825, #0f293a, #090d16);
   background-size: 400% 400%;
-  animation: gradientBG 14s ease infinite;
+  animation: bgMove 14s ease infinite;
 }
 
-@keyframes gradientBG {
+@keyframes bgMove {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
 
-/* Головна картка (Glassmorphism + анімація появи) */
 .card {
   width: 100%;
   max-width: 420px;
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 24px;
+  background: rgba(15, 23, 34, 0.72);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(52, 211, 153, 0.22);
+  border-radius: 22px;
   padding: 36px 28px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
   text-align: center;
-  animation: cardAppear 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeUp 0.7s ease forwards;
 }
 
-@keyframes cardAppear {
+@keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(28px) scale(0.97);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
-/* Аватар з неоновим контуром */
 .avatar {
   width: 104px;
   height: 104px;
@@ -61,27 +56,22 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 48px;
-  background: rgba(139, 92, 246, 0.15);
-  border: 3px solid rgba(139, 92, 246, 0.7);
-  box-shadow: 0 0 25px rgba(139, 92, 246, 0.45);
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+  background: rgba(16, 185, 129, 0.14);
+  border: 2px solid rgba(52, 211, 153, 0.65);
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .avatar:hover {
-  transform: scale(1.08) rotate(3deg);
-  box-shadow: 0 0 35px rgba(167, 139, 250, 0.8);
+  transform: scale(1.06);
+  box-shadow: 0 0 30px rgba(52, 211, 153, 0.55);
 }
 
-/* Заголовки та опис */
 h1 {
   font-size: 24px;
   font-weight: 700;
-  letter-spacing: -0.02em;
   margin-bottom: 6px;
-  background: linear-gradient(to right, #ffffff, #c4b5fd);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #ffffff;
 }
 
 .subtitle, p {
@@ -94,13 +84,12 @@ h1 {
 h2 {
   font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: #94a3b8;
   margin-bottom: 12px;
   text-align: left;
 }
 
-/* Навички (теги) */
 .skills-list, ul:not(.contacts-list) {
   list-style: none;
   display: flex;
@@ -114,20 +103,18 @@ h2 {
   font-weight: 500;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(139, 92, 246, 0.16);
-  border: 1px solid rgba(139, 92, 246, 0.35);
-  color: #e9d5ff;
-  transition: all 0.25s ease;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  color: #a7f3d0;
+  transition: transform 0.2s ease, background 0.2s ease;
   cursor: default;
 }
 
 .skills-list li:hover, ul:not(.contacts-list) li:hover {
-  background: rgba(139, 92, 246, 0.35);
+  background: rgba(16, 185, 129, 0.28);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
 }
 
-/* Секція контактів */
 .card-contacts {
   margin-top: 8px;
   margin-bottom: 24px;
@@ -149,13 +136,12 @@ h2 {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
-  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .contacts-list li:hover {
   transform: translateX(4px);
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(167, 139, 250, 0.45);
+  border-color: rgba(52, 211, 153, 0.45);
 }
 
 .contacts-list li span {
@@ -164,41 +150,23 @@ h2 {
 }
 
 .contacts-list a {
-  color: #a78bfa;
+  color: #34d399;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s ease;
 }
 
 .contacts-list a:hover {
-  color: #ddd6fe;
+  color: #6ee7b7;
   text-decoration: underline;
 }
 
-/* Головна кнопка */
 .btn {
   display: inline-block;
   width: 100%;
   padding: 13px 20px;
-  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  background: linear-gradient(135deg, #10b981, #0d9488);
   color: #ffffff;
   text-decoration: none;
   font-weight: 600;
-  font-size: 15px;
-  border-radius: 12px;
-  box-shadow: 0 10px 20px -5px rgba(124, 58, 237, 0.5);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 15px 25px -5px rgba(124, 58, 237, 0.7);
-  filter: brightness(1.1);
-}
-
-/* Футер */
-.card-footer {
-  margin-top: 20px;
-  font-size: 12px;
-  color: #64748b;
-}
+  font-
